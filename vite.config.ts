@@ -16,7 +16,8 @@ function figmaAssetResolver() {
 }
 
 export default defineConfig({
-  base: '/coir-website/',
+  // GitHub Pages serves this site under /coir-website/; Vercel and local dev serve it from the root.
+  base: process.env.VITE_BASE_PATH || '/',
 
   plugins: [
     figmaAssetResolver(),
